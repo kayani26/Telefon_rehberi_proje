@@ -1,0 +1,84 @@
+# ===================== TELEFON REHBERİ (İSKELET) =====================
+# Kural: Her TODO'yu kendiniz yazın, sonra çalıştırıp test edin.
+
+DOSYA_ADI = "rehber.txt"
+
+
+# ---------- ADIM 1: numara kontrolü ----------
+def numara_kontrol(numara):
+    # TODO: 11 haneli VE sadece rakam ise True, değilse False döndür.
+    # Kullanacağın şeyler: return, len(), isdigit(), and
+    pass
+
+
+# ---------- ADIM 2: kişi ekleme ----------
+def kisi_ekle(rehber):
+    # TODO: input() ile isim, numara, grup al (hepsinde strip() kullan).
+    # TODO: İsim boş mu kontrol et, boşsa hata yazdır ve fonksiyondan çık.
+    # TODO: numara_kontrol(numara) ile numarayı denetle, geçersizse çık.
+    # TODO: Grup sadece "aile", "okul" veya "iş" olabilir (lower() unutma).
+    # TODO: Hepsi geçerliyse {"isim":..., "numara":..., "grup":...}
+    #       sözlüğünü rehber listesine append et ve "eklendi" yazdır.
+    # DİKKAT: İsimde ";" olmamalı, çünkü dosyada ayraç olarak kullanacağız.
+    pass
+
+
+# ---------- ADIM 3: listeleme ----------
+def kisileri_listele(rehber):
+    # TODO: Başlığa kişi sayısını yazdır (len(rehber)).
+    # TODO: for döngüsüyle her kişiyi "1. Ayşe | 0555... | aile" biçiminde yazdır.
+    # İPUCU: Sıra numarası için enumerate(rehber, start=1) kullanabilirsin.
+    # DÜŞÜN: Rehber boşsa ne yazdırmalı?
+    pass
+
+
+# ---------- ADIM 4: arama ----------
+def kisi_ara(rehber):
+    # TODO: Aranacak ismi al; lower() ile hem aranan hem kayıtlı isim küçük harfe çevrilsin.
+    # TODO: for ile rehberi dolaş, eşleşen olunca bilgileri yazdır.
+    # TODO: Hiç bulunamazsa "bulunamadı" mesajı ver.
+    # DÜŞÜN: Bulunca aramayı nasıl durdurursun? (return ya da bayrak değişkeni)
+    pass
+
+
+# ---------- ADIM 5: silme ----------
+def kisi_sil(rehber):
+    # TODO: Silinecek ismi al, arama mantığıyla eşleşen kişiyi bul.
+    # TODO: Bulunca rehber.remove(kisi) ile sil ve mesaj yazdır.
+    # DİKKAT: for içinde listeden eleman silince döngü karışabilir;
+    #         sildikten hemen sonra döngüden çıkmalısın.
+    # TODO: Bulunamazsa hata mesajı yazdır.
+    pass
+
+
+# ---------- ADIM 6a: dosyaya yazma ----------
+def rehberi_kaydet(rehber):
+    # TODO: open(DOSYA_ADI, "w", encoding="utf-8") ile dosyayı aç ("w" eskiyi siler).
+    # TODO: for ile her kişiyi "isim;numara;grup\n" satırı olarak write() et.
+    # TODO: İşin bitince dosyayı kapat (close() ya da with open kullan).
+    pass
+
+
+# ---------- ADIM 6b: dosyadan okuma ----------
+def rehberi_yukle():
+    # TODO: Boş bir rehber listesi oluştur.
+    # TODO: try bloğunda dosyayı "r" modunda aç.
+    # TODO: Her satırı strip() ile temizle, split(";") ile üç parçaya ayır.
+    # TODO: Parça sayısı 3 ise sözlük yapıp listeye ekle.
+    # TODO: except FileNotFoundError ile dosya yokken programın çökmesini engelle.
+    # TODO: Sonunda listeyi return ile döndür.
+    pass
+
+
+# ---------- ADIM 7: ana program ----------
+def main():
+    # TODO: rehber = rehberi_yukle() ile başla.
+    # TODO: Menüyü yazdır (1 ekle, 2 ara, 3 listele, 4 sil, 0 çıkış).
+    # TODO: while True döngüsünde seçimi input() ile al.
+    # TODO: if/elif ile seçime göre ilgili fonksiyonu çağır.
+    # TODO: "0" girilince ÖNCE rehberi_kaydet(rehber), SONRA break.
+    # TODO: Geçersiz seçimde "0-4 arasında girin" mesajı ver (else).
+    pass
+
+
+main()
