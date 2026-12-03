@@ -1,0 +1,100 @@
+# Telefon Rehberi - YZT101 dönem projesi örneği
+
+DOSYA_ADI = "rehber.txt"
+GECERLI_GRUPLAR = ("aile", "okul", "iş")
+
+
+def numara_gecerli_mi(numara):
+    """Numara 11 haneli ve sadece rakamlardan oluşuyorsa True döner."""
+    return len(numara) == 11 and numara.isdigit()
+
+
+def rehberi_yukle():
+    """Dosyadaki kişileri okuyup sözlüklerden oluşan bir liste döndürür."""
+    rehber = []
+    try:
+        with open(DOSYA_ADI, "r", encoding="utf-8") as dosya:
+            for satir in dosya:
+                parcalar = satir.strip().split(";")
+                if len(parcalar) == 3:
+                    rehber.append({"isim": parcalar[0],
+                                   "numara": parcalar[1],
+                                   "grup": parcalar[2]})
+    except FileNotFoundError:
+        pass  # İlk çalıştırmada dosya yoktur, boş rehberle başlarız
+    return rehber
+
+
+def rehberi_kaydet(rehber):
+    """Tüm kişileri her satıra isim;numara;grup olacak şekilde yazar."""
+    with open(DOSYA_ADI, "w", encoding="utf-8") as dosya:
+        for kisi in rehber:
+            dosya.write(f"{kisi['isim']};{kisi['numara']};{kisi['grup']}\n")
+
+
+def kisi_ekle(rehber):
+    isim = input("İsim: ").strip()
+    if not isim or ";" in isim:
+        print("✘ Hata: İsim boş olamaz ve ';' içeremez.")
+        return
+    numara = input("Numara: ").strip()
+    if not numara_gecerli_mi(numara):
+        print("✘ Hata: Numara 11 haneli ve sadece rakam olmalı.")
+        return
+    grup = input("Grup (aile/okul/iş): ").strip().lower()
+    if grup not in GECERLI_GRUPLAR:
+        print("✘ Hata: Grup aile, okul veya iş olmalı.")
+        return
+    rehber.append({"isim": isim, "numara": numara, "grup": grup})
+    print(f"✔️ {isim} rehbere eklendi.")
+
+
+def kisi_ara(rehber):
+    aranan = input("Aranacak isim: ").strip().lower()
+    for kisi in rehber:
+        if kisi["isim"].lower() == aranan:
+            print(f"{kisi['isim']} → {kisi['numara']} ({kisi['grup']})")
+            return
+    print(f'✘ "{aranan}" rehberde bulunamadı.')
+
+
+def kisileri_listele(rehber):
+    print(f"--- Rehber ({len(rehber)} kişi) ---")
+    for sira, kisi in enumerate(rehber, start=1):
+        print(f"{sira}. {kisi['isim']} | {kisi['numara']} | {kisi['grup']}")
+
+
+def kisi_sil(rehber):
+    silinecek = input("Silinecek isim: ").strip().lower()
+    for kisi in rehber:
+        if kisi["isim"].lower() == silinecek:
+            rehber.remove(kisi)
+            print(f"✔️ {kisi['isim']} silindi.")
+            return
+    print(f'✘ "{silinecek}" rehberde bulunamadı.')
+
+
+def main():
+    rehber = rehberi_yukle()
+    print("=== TELEFON REHBERİ ===")
+    print("1 - Kişi ekle\n2 - Kişi ara\n3 - Kişileri listele\n4 - Kişi sil\n0 - Çıkış")
+
+    while True:
+        secim = input("\nSeçiminiz: ").strip()
+        if secim == "1":
+            kisi_ekle(rehber)
+        elif secim == "2":
+            kisi_ara(rehber)
+        elif secim == "3":
+            kisileri_listele(rehber)
+        elif secim == "4":
+            kisi_sil(rehber)
+        elif secim == "0":
+            rehberi_kaydet(rehber)
+            print("Rehber kaydedildi. Görüşmek üzere!")
+            break
+        else:
+            print("✘ Geçersiz seçim, 0-4 arasında girin.")
+
+
+main()
