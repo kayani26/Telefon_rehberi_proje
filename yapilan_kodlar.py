@@ -1,11 +1,12 @@
+#=============dosya_adı==============
 DOSYA_ADI = "rehber.txt"
 
-#numara kontrolü 
+#===========numara kontrolü==========
 def numara_kontrol(numara):
     return len(numara) == 11 and numara.isdigit()
 #len 11 bit den oluştuğunu isdigit rakamdan olduğunu kontrol ediyor 
 
-#kişi ekleme
+#===========kişi ekleme==============
 def kisi_ekle(rehber):
     isim = input("isim: ")
     numara = input("numara giriniz: ")
@@ -25,3 +26,8 @@ def kisi_ekle(rehber):
     kisi = {"isim": isim, "numara": numara, "grup": grup}
     rehber.append(kisi)
     print(isim, "rehbere eklendi")
+
+#==============liste=================
+def kişi_listeleme(rehber):
+    if len(rehber) == 0
+    return
