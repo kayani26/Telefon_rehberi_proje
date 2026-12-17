@@ -30,18 +30,18 @@ def rehberi_yukle():
                                    "numara": parcalar[1],
                                    "grup": parcalar[2]})
     except FileNotFoundError:
-        # Program ilk kez çalışıyorsa dosya henüz yoktur.
-        # Hata verip çökmek yerine boş rehberle devam ederiz.
+        # Program ilk kez çalışıyorsa dosya henüz yoktur
+        # Hata verip çökmek yerine boş rehberle devam ederiz
         pass
     return rehber  # Doldurulan listeyi çağıran yere ver
 
 
 # ---------- 3. Dosyaya yazma ----------
 def rehberi_kaydet(rehber):
-    # "w" = yazma modu. Dosyayı sıfırlar ve tüm listeyi baştan yazar.
+    # "w" = yazma modu. Dosyayı sıfırlar ve tüm listeyi baştan yazar
     with open(DOSYA_ADI, "w", encoding="utf-8") as dosya:
         for kisi in rehber:
-            # Her kişiyi bir satıra, aralarına ";" koyarak yazarız.
+            # Her kişiyi bir satıra, aralarına ";" koyarak yazarız
             dosya.write(f"{kisi['isim']};{kisi['numara']};{kisi['grup']}\n")
 
 
@@ -49,7 +49,7 @@ def rehberi_kaydet(rehber):
 def kisi_ekle(rehber):
     isim = input("İsim: ").strip()
     if isim == "" or ";" in isim:
-        # ";" dosyada ayraç olarak kullanıldığı için isimde olamaz.
+        # ";" dosyada ayraç olarak kullanıldığı için isimde olamaz
         print("✘ Hata: İsim boş olamaz ve ';' içeremez.")
         return  # Hata varsa fonksiyondan hemen çık
 
@@ -58,20 +58,20 @@ def kisi_ekle(rehber):
         print("✘ Hata: Numara 11 haneli ve sadece rakam olmalı.")
         return
 
-    # lower() ile "AİLE", "Aile" gibi girişler de kabul edilir.
+    # lower() ile "AİLE", "Aile" gibi girişler de kabul edilir
     grup = input("Grup (aile/okul/iş): ").strip().lower()
     if grup not in ("aile", "okul", "iş"):
         print("✘ Hata: Grup aile, okul veya iş olmalı.")
         return
 
-    # Tüm kontroller geçtiyse kişiyi sözlük olarak listeye ekle.
+    # Tüm kontroller geçtiyse kişiyi sözlük olarak listeye ekle
     rehber.append({"isim": isim, "numara": numara, "grup": grup})
     print(f"✔️ {isim} rehbere eklendi.")
 
 
-# ---------- 5. Kişi arama ----------
+# ---------- 5. Kişi arama ---------
 def kisi_ara(rehber):
-    # Büyük/küçük harf farkı olmasın diye ikisini de lower() yapıyoruz.
+    # Büyük/küçük harf farkı olmasın diye ikisini de lower() yapıyoruz
     aranan = input("Aranacak isim: ").strip().lower()
     for kisi in rehber:
         if kisi["isim"].lower() == aranan:
@@ -81,11 +81,11 @@ def kisi_ara(rehber):
     print(f'✘ "{aranan}" rehberde bulunamadı.')
 
 
-# ---------- 6. Listeleme ----------
+# ---------- 6. Listeleme ---------
 def kisileri_listele(rehber):
     print(f"--- Rehber ({len(rehber)} kişi) ---")
-    # enumerate, listeyi dolaşırken sıra numarasını da verir.
-    # start=1 ile numaralar 0 yerine 1'den başlar.
+    # enumerate, listeyi dolaşırken sıra numarasını da verir
+    # start=1 ile numaralar 0 yerine 1'den başlar
     for sira, kisi in enumerate(rehber, start=1):
         print(f"{sira}. {kisi['isim']} | {kisi['numara']} | {kisi['grup']}")
 
@@ -97,7 +97,7 @@ def kisi_sil(rehber):
         if kisi["isim"].lower() == silinecek:
             rehber.remove(kisi)  # Kişiyi listeden çıkar
             print(f"✔️ {kisi['isim']} silindi.")
-            # Önemli: Döngü sürerken listeden eleman silmek sorun çıkarabilir.
+            # Önemli: Döngü sürerken listeden eleman silmek sorun çıkarabilir
             # return ile hemen çıktığımız için döngü devam etmez.
             return
     print(f'✘ "{silinecek}" rehberde bulunamadı.')
