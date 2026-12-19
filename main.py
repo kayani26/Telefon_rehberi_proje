@@ -6,7 +6,7 @@ from kisi_sil import kisi_sil
 
 
 def menu():
-    rehber = rehberi_yukle()  # Başlarken eski kayıtları getir
+    rehber = rehberi_yukle()  # dosyadan listeyi okur 
 
     print("=== TELEFON REHBERİ ===")
     print("1 - Kişi ekle")
@@ -15,7 +15,7 @@ def menu():
     print("4 - Kişi sil")
     print("0 - Çıkış")
 
-    while True:  # Kullanıcı 0 girene kadar menü tekrar tekrar sorulur
+    while True: 
         secim = input("Seçiminiz: ").strip()
         if secim == "1":
             kisi_ekle(rehber)
@@ -28,9 +28,7 @@ def menu():
         elif secim == "0":
             rehberi_kaydet(rehber)  # Çıkmadan önce değişiklikleri dosyaya yaz
             print("Rehber kaydedildi. Görüşmek üzere!")
-            break  # Döngüyü bitirir, program sona erer
+            break 
         else:
-            print("✘ Geçersiz seçim, 0-4 arasında girin.")
-
-
-menu()
+            print(" Geçersiz seçim, 0-4 arasında girin.")
+menu() # dosyayı çalıştırır
