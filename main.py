@@ -26,7 +26,7 @@ def menu():
         elif secim == "4":
             kisi_sil(rehber)
         elif secim == "0":
-            rehberi_kaydet(rehber)  # Çıkmadan önce değişiklikleri dosyaya yaz
+            rehberi_kaydet(rehber)  # değişiklikleri dosyaya yaz
             print("Rehber kaydedildi. Görüşmek üzere!")
             break 
         else:
