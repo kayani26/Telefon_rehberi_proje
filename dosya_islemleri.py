@@ -13,10 +13,8 @@ def rehberi_yukle():
                                    "numara": parcalar[1],
                                    "grup": parcalar[2]})
     except FileNotFoundError:
-        # Program ilk kez çalışacağından dosya yoktur boş dosya ile devam edilir 
-        pass
-    return rehber  
-
+        print("Rehber dosyası bulunamadı, yeni oluşturulacak.")
+        # dosya henüz oluşturulmadıysa bu mesajı verir 
 
 def rehberi_kaydet(rehber):
     # "w" = yazma modu. Dosyayı sıfırlar ve tüm listeyi baştan yazar
